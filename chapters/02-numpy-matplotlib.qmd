@@ -1,0 +1,397 @@
+<!-- Source (2026 edition): python-for-ml-tutorial.ipynb, sections 'Basic NumPy' and 'Intro to Matplotlib'. Rewritten as book text; the small price table is invented for illustration. -->
+
+# NumPy and Matplotlib
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- create NumPy arrays and read their shape;
+- select parts of an array by slicing, by lists of positions and by conditions, and know when you get a *view* and when a *copy*;
+- compute element by element, with matrix products and along one axis;
+- use broadcasting to combine arrays of different shapes without loops;
+- draw line plots and grids of plots with Matplotlib.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Every demo uses NumPy, often through pandas, which is built on top of it (chapter 3). Returns, portfolio values and covariance matrices are all array computations of the kind shown here, and every figure in the demos is drawn with Matplotlib.
+:::
+
+## Why NumPy?
+
+NumPy (short for *Numerical Python*) is the basic library for scientific computing in Python. Its central object is the **array**: a grid of values that all have the same type. Arrays are stored compactly and the operations on them run in compiled code, so they are much faster than Python loops.
+
+The practical difference shows up immediately. A Python list is a generic container, and multiplying two lists is not defined:
+
+```{python}
+#| error: true
+list1 = [2, 4, 6, 7, 8]
+list2 = [3, 4, 6, 1, 5]
+list1 * list2
+```
+
+With NumPy arrays the same operation works element by element, which is what we almost always want with numerical data:
+
+```{python}
+import numpy as np
+
+arr1 = np.array(list1)
+arr2 = np.array(list2)
+arr1 * arr2
+```
+
+By convention NumPy is imported with the short name `np`; we do the same throughout the book.
+
+## Arrays
+
+### Shape and dimensions
+
+An array has a number of **dimensions** (`ndim`) and a **shape** (`shape`): a tuple that gives its size along each dimension. A list of numbers becomes a one-dimensional array; a list of lists becomes a two-dimensional array, that is, a table with rows and columns.
+
+```{python}
+a = np.array([1, 2, 3])
+print(a.ndim, a.shape)
+
+b = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(b.ndim, b.shape)
+print(b[0, 0], b[0, 1], b[1, 0])
+```
+
+The shape `(2, 3)` reads "2 rows, 3 columns". Positions start from 0: `b[1, 0]` is the element in the second row and first column.
+
+### Creating arrays
+
+NumPy has functions that build arrays without typing every value:
+
+```{python}
+print(np.zeros((2, 2)))      # all zeros
+print(np.ones((1, 3)))       # all ones
+print(np.full((2, 2), 7.0))  # a constant
+print(np.eye(2))             # the 2 x 2 identity matrix
+print(np.arange(0, 10, 2))   # from 0 to 10 (excluded) in steps of 2
+print(np.linspace(0, 1, 5))  # 5 evenly spaced points from 0 to 1 (included)
+```
+
+`np.arange` is the NumPy version of Python's `range`. When the step is not an integer, prefer `np.linspace`, which fixes the *number* of points instead of the step and so avoids rounding surprises.
+
+### Random numbers
+
+Random numbers come from a **generator**. Creating it with a fixed **seed** makes the sequence repeatable: anyone who runs the code gets the same numbers.
+
+```{python}
+rng = np.random.default_rng(seed=42)
+print(rng.random((2, 2)))           # uniform on [0, 1)
+print(rng.normal(0.0, 1.0, size=3)) # standard normal
+```
+
+::: {.callout-tip}
+## In finance
+Simulations of prices and returns are common in teaching and in research. Always fix the seed: a result that changes every time the notebook runs cannot be checked or discussed.
+:::
+
+## Selecting parts of an array
+
+### Slicing
+
+**Slicing** selects a block of an array with the notation `start:stop`, where `stop` is excluded. A two-dimensional array needs one slice per dimension:
+
+```{python}
+a = np.array([[ 1,  2,  3,  4],
+              [ 5,  6,  7,  8],
+              [ 9, 10, 11, 12]])
+
+a[:2, 1:3]   # first two rows, columns 1 and 2
+```
+
+An empty bound means "from the start" or "to the end": `a[:, 2:]` is every row, from column 2 onwards.
+
+### A slice is a view, not a copy
+
+This is the most important detail of the chapter. A slice does not copy the data: it is a **view** of the same memory. Changing the slice changes the original array.
+
+```{python}
+a = np.array([[ 1,  2,  3,  4],
+              [ 5,  6,  7,  8],
+              [ 9, 10, 11, 12]])
+b = a[:2, 1:3]
+b[0, 0] = 77     # b[0, 0] is the same memory cell as a[0, 1]
+a
+```
+
+If you need an independent array, ask for a copy explicitly:
+
+```{python}
+b = a[:2, 1:3].copy()
+b[0, 0] = -1
+print(a[0, 1])   # still 77: changing the copy left a untouched
+```
+
+::: {.callout-tip}
+## In finance
+A typical mistake is to take a slice of a price history, "clean" it in place, and silently change the original data that other parts of the notebook still use. When you plan to modify a selection, use `.copy()`. pandas has the same distinction, and warns about it (chapter 3).
+:::
+
+### Slicing keeps dimensions, an integer index removes one
+
+There are two ways to take the second row of `a`, and they give arrays of different shape:
+
+```{python}
+row_1d = a[1, :]     # integer index: one dimension fewer
+row_2d = a[1:2, :]   # slice: same number of dimensions
+print(row_1d, row_1d.shape)
+print(row_2d, row_2d.shape)
+```
+
+The values are the same; the shapes are `(4,)` and `(1, 4)`. The difference matters as soon as the result is combined with other arrays (see broadcasting below).
+
+### Indexing with lists of positions
+
+You can also pass lists (or arrays) of positions. Element by element, the first list gives the rows and the second the columns:
+
+```{python}
+a = np.array([[ 1,  2,  3,  4],
+              [ 5,  6,  7,  8],
+              [ 9, 10, 11, 12]])
+a[[0, 1, 2], [0, 2, 3]]   # elements (0,0), (1,2), (2,3)
+```
+
+Unlike a slice, this returns a **copy**: changing the result does not change `a`.
+
+### Indexing with conditions
+
+A comparison applied to an array gives an array of `True` and `False` of the same shape. Used as an index, it keeps only the elements where the condition is true:
+
+```{python}
+a = np.array([[1, 2], [3, 4], [5, 6]])
+mask = a > 2
+print(mask)
+print(a[mask])
+print(a[a > 2])   # the same, in one line
+```
+
+This is how we will select, for example, the days on which a return exceeded a threshold.
+
+## Data types
+
+All elements of an array share one **data type** (`dtype`). NumPy guesses it from the values, or you can set it:
+
+```{python}
+x = np.array([1, 2])
+y = np.array([1.0, 2.0])
+z = np.array([1, 2], dtype=np.float64)
+print(x.dtype, y.dtype, z.dtype)
+```
+
+::: {.callout-tip}
+## In finance
+A missing value is represented by `np.nan` ("not a number"), which exists only for floating-point types. An array of integers with a missing value becomes an array of floats. Note also that any arithmetic with `nan` gives `nan`: a single missing price makes the sum of a whole column missing unless you use functions such as `np.nansum`, which skip missing values. Chapter 8 and Lesson 1 discuss how to treat missing data.
+:::
+
+```{python}
+p = np.array([100, np.nan, 102])
+print(p.dtype, p.sum(), np.nansum(p))
+```
+
+## Computing with arrays
+
+### Element by element
+
+The arithmetic operators and the mathematical functions of NumPy work element by element:
+
+```{python}
+x = np.array([[1, 2], [3, 4]], dtype=np.float64)
+y = np.array([[5, 6], [7, 8]], dtype=np.float64)
+
+print(x + y)
+print(x * y)       # element by element, NOT the matrix product
+print(x / y)
+print(np.sqrt(x))
+```
+
+### Matrix products
+
+The matrix product is written with the operator `@` (or the function `np.dot`). For two vectors it gives the inner product; for a matrix and a vector, the usual matrix–vector product:
+
+```{python}
+v = np.array([9, 10])
+w = np.array([11, 12])
+print(v @ w)    # 9*11 + 10*12 = 219
+print(x @ v)    # matrix times vector
+print(x @ y)    # matrix times matrix
+```
+
+Remember: `*` multiplies element by element, `@` is the matrix product.
+
+### Summing along an axis
+
+Many functions can work on the whole array or along one **axis**. With `axis=0` the operation runs down the rows and gives one result per column; with `axis=1` it runs across the columns and gives one result per row.
+
+```{python}
+x = np.array([[1, 2], [3, 4]])
+print(np.sum(x))          # all elements: 10
+print(np.sum(x, axis=0))  # per column: [4 6]
+print(np.sum(x, axis=1))  # per row:    [3 7]
+print(x.T)                # transpose: rows become columns
+```
+
+### A first financial example
+
+Here is a small table of closing prices: 5 days (rows) for 3 assets (columns). The numbers are invented to keep the arithmetic easy to follow.
+
+```{python}
+prices = np.array([[100.0, 50.0, 20.0],
+                   [101.0, 49.5, 20.4],
+                   [ 99.0, 50.5, 20.2],
+                   [102.0, 51.0, 20.6],
+                   [103.0, 50.0, 21.0]])
+prices.shape
+```
+
+The **simple return** of an asset from day $t-1$ to day $t$ is the relative change of its price,
+
+$$
+R_t = \frac{P_t}{P_{t-1}} - 1 ,
+$$
+
+that is, how much one euro invested at the close of day $t-1$ has gained or lost by the close of day $t$. With slicing, all the returns of all the assets are computed in one line: `prices[1:]` contains the prices from day 2 on ($P_t$), `prices[:-1]` the prices up to the day before the last ($P_{t-1}$), and the two arrays line up row by row.
+
+```{python}
+returns = prices[1:] / prices[:-1] - 1
+np.round(returns, 4)
+```
+
+The result has 4 rows, one fewer than the prices: the first day has no previous price. The average daily return of each asset is a mean along `axis=0`:
+
+```{python}
+np.round(returns.mean(axis=0), 4)
+```
+
+Finally, a portfolio that holds the three assets with fixed weights $w = (0.5, 0.3, 0.2)$, rebalanced every day to those weights, earns each day the weighted average of the asset returns, $R^{p}_t = \sum_i w_i R_{i,t}$. That is a matrix–vector product:
+
+```{python}
+weights = np.array([0.5, 0.3, 0.2])
+portfolio_returns = returns @ weights
+np.round(portfolio_returns, 4)
+```
+
+## Broadcasting
+
+Suppose we want to subtract from each asset's returns its own average, so that every column has mean zero. The returns have shape `(4, 3)` and the averages shape `(3,)`. A loop over the rows works:
+
+```{python}
+means = returns.mean(axis=0)
+demeaned_loop = np.empty_like(returns)
+for i in range(returns.shape[0]):
+    demeaned_loop[i, :] = returns[i, :] - means
+```
+
+NumPy can do the same without the loop:
+
+```{python}
+demeaned = returns - means
+print(np.allclose(demeaned, demeaned_loop))        # same result as the loop
+print(np.allclose(demeaned.mean(axis=0), 0))       # every column now has mean zero
+```
+
+This is **broadcasting**: when two arrays have different shapes, NumPy stretches the smaller one, without copying it, so that the shapes match. The rule compares the shapes starting from the last dimension. Two sizes are compatible when they are equal or when one of them is 1; a missing dimension counts as 1. Here `(4, 3)` and `(3,)` are compared as `(4, 3)` and `(1, 3)`: the last sizes are equal, and the vector of means is repeated for each of the 4 rows.
+
+Broadcasting can also go wrong without any error message. To subtract from each *day* the average across assets, the vector of daily means must have shape `(4, 1)`, one value per row:
+
+```{python}
+daily_means = returns.mean(axis=1, keepdims=True)  # shape (4, 1)
+print(daily_means.shape)
+cross_sectional = returns - daily_means            # (4, 3) - (4, 1)
+print(np.allclose(cross_sectional.mean(axis=1), 0))  # every row now has mean zero
+```
+
+Without `keepdims=True` the means would have shape `(4,)`, and NumPy would try to compare it with the 3 columns: an error here, but with a square table it would silently subtract the wrong numbers.
+
+::: {.callout-tip}
+## In finance
+Subtracting the average across time from each asset, or the average across assets from each day, are different operations. Lesson 1 shows why the difference matters when features are scaled. Check the shape of the arrays you combine, not only the values.
+:::
+
+## Plotting with Matplotlib
+
+Matplotlib is the standard plotting library for Python. Its `pyplot` module is imported as `plt`. A line plot takes the values on the horizontal axis and on the vertical axis:
+
+```{python}
+#| label: fig-functions
+#| fig-cap: "Three functions computed on the same grid."
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2 * np.pi, 400)
+plt.plot(x, np.sin(x), label="sin(x)")
+plt.plot(x, np.cos(x), label="cos(x)")
+plt.plot(x, np.sin(20 * x) * np.exp(-x), label="sin(20x) exp(-x)")
+plt.xlabel("x")
+plt.legend()
+plt.show()
+```
+
+Each call to `plt.plot` adds a line to the current figure; `plt.show()` displays it.
+
+### Several plots in one figure
+
+`plt.subplots` creates a figure with a grid of plots and returns the figure and its **axes**, one object per plot. Drawing on each axis separately keeps the code clear:
+
+```{python}
+#| label: fig-portfolio
+#| fig-cap: "Value of one euro invested in each asset and in the portfolio (invented prices)."
+growth = np.vstack([np.ones(3), np.cumprod(1 + returns, axis=0)])
+portfolio_growth = np.concatenate([[1.0], np.cumprod(1 + portfolio_returns)])
+days = np.arange(prices.shape[0])
+
+fig, axes = plt.subplots(1, 2, figsize=(9, 3.5), sharey=True)
+for j, name in enumerate(["Asset A", "Asset B", "Asset C"]):
+    axes[0].plot(days, growth[:, j], marker="o", label=name)
+axes[0].set_title("Single assets")
+axes[0].set_xlabel("Day")
+axes[0].set_ylabel("Value of 1 euro")
+axes[0].legend()
+
+axes[1].plot(days, portfolio_growth, marker="o", color="black")
+axes[1].set_title("Portfolio (0.5, 0.3, 0.2)")
+axes[1].set_xlabel("Day")
+for ax in axes:
+    ax.set_xticks(days)
+plt.tight_layout()
+plt.show()
+```
+
+`np.cumprod` multiplies the gross returns $1 + R_t$ one after the other: the result is the value reached by one euro invested on the first day. `np.vstack` and `np.concatenate` put the starting value 1 on top.
+
+## Summary {.unnumbered}
+
+- An array is a grid of values of one type, described by its shape.
+- A slice is a view of the original data: use `.copy()` before changing it. Indexing with lists or conditions returns a copy.
+- `*` works element by element; `@` is the matrix product; `axis=0` works down the rows (one result per column).
+- Broadcasting combines arrays of different shapes by repeating the smaller one; check the shapes, because some mistakes raise no error.
+- With `plt.subplots` you draw several plots in one figure; end with `plt.show()`.
+
+::: {.callout-note collapse="true"}
+## Self-check
+
+1. `p` is an array of 250 daily prices. What does `p[1:] / p[:-1] - 1` contain, and how long is it?
+   *The 249 simple daily returns: element $t$ is the price of day $t+1$ divided by the price of day $t$, minus one.*
+2. You run `s = p[:100]` and then `s[0] = 0`. Has `p` changed?
+   *Yes: `s` is a slice, so it is a view of the same memory as `p`.*
+3. `R` has shape `(250, 10)` (days by assets). Which call gives the average return of each asset, and what is its shape?
+   *`R.mean(axis=0)`, with shape `(10,)`.*
+4. Why does `R - R.mean(axis=1)` fail, and how do you fix it?
+   *The daily means have shape `(250,)`, which broadcasting aligns with the 10 columns. Use `R.mean(axis=1, keepdims=True)`, with shape `(250, 1)`.*
+:::
+
+## Exercises {.unnumbered}
+
+1. Using the `prices` table of this chapter, compute the logarithmic returns $r_t = \ln(P_t / P_{t-1})$ with `np.log` and compare them with the simple returns. Why are they so close?
+2. Select the days on which asset A had a negative return, using a condition on `returns[:, 0]`.
+3. Draw the three columns of `returns` in three plots, one above the other, with `plt.subplots(3, 1, sharex=True)`.
+
+## References {.unnumbered}
+
+- Harris, C. R., Millman, K. J., van der Walt, S. J., et al. (2020). Array programming with NumPy. *Nature*, 585, 357–362.
+- Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering*, 9(3), 90–95.
+- NumPy documentation: <https://numpy.org/doc/stable/>
+- Matplotlib documentation: <https://matplotlib.org/stable/>

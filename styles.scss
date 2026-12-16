@@ -1,0 +1,19 @@
+/*-- scss:defaults --*/
+// University of Bologna blue, light layout (little ink if printed)
+$primary: #002A78;
+$link-color: #002A78;
+$body-bg: #ffffff;
+$navbar-bg: #ffffff;
+$navbar-fg: #002A78;
+$sidebar-bg: #ffffff;
+$headings-color: #002A78;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+.sidebar-title { color: #002A78; }
+h1.title, .quarto-title .title { color: #002A78; }
+.callout { border-left-width: 3px !important; }
+.status-draft {
+  border: 1px solid #b0b8d0; border-radius: 4px;
+  padding: .5em .8em; color: #44506b; font-size: .92em; margin-bottom: 1.2em;
+}

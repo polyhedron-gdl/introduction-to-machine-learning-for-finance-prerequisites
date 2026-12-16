@@ -1,0 +1,29 @@
+<!-- Source (2026 edition): 1.2 frames Computing Returns, Technical Indicators, Stock Correlation Analysis, Portfolio Performance Analysis, Saving Data to Files -->
+
+# First analyses of financial data
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- compute simple and logarithmic returns from prices;
+- build a few common technical indicators;
+- compute and read the correlation matrix of a group of stocks;
+- measure the performance of a simple portfolio.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Lesson 1 explains why models work on returns rather than prices; Lesson 5 starts from the correlation matrix of a group of assets.
+:::
+
+## Planned contents {.unnumbered}
+
+1. Computing returns
+2. Technical indicators
+3. Correlation between stocks
+4. Portfolio performance
+5. Saving the results

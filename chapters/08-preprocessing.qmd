@@ -1,0 +1,36 @@
+<!-- Source (2026 edition): 2.1 Data Pre-Processing, except the frames reused in Lesson 1 (missing data in finance, time-aware imputation, missingness indicators, outliers, rolling scaling); nb-lesson-2-1; spoken texts lesson-2-1-A, B, C. The credit example of data missing not at random is to be replaced. -->
+
+# Data preprocessing
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- explain why preprocessing comes before any model;
+- recognise the three mechanisms that make data missing: completely at random, at random, and not at random;
+- see why deleting or filling in missing values is never a neutral choice;
+- scale features with the main methods and know when each one breaks;
+- encode categorical variables, including those with many categories.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Lesson 1 treats the parts of preprocessing that are specific to finance: outliers in heavy-tailed data, imputation that uses only the past, and scaling on a rolling window. This chapter covers the general methods those parts build on.
+:::
+
+## Planned contents {.unnumbered}
+
+1. The preprocessing pipeline
+2. Why data go missing: three mechanisms
+3. Deleting and imputing are not neutral
+4. Missingness indicators
+5. Features that never change
+6. Feature scaling: maximum absolute value, min-max, z-score
+7. Robust scaling for heavy tails
+8. Categorical variables: ordinal and nominal
+9. Label encoding and one-hot encoding
+10. Many categories: target encoding
+11. Choosing an encoding

@@ -1,0 +1,32 @@
+<!-- Source (2026 edition): 3.1 sections 'Linear Regression' and 'Regularisation'; nb-lesson-2-2 regularisation sections (ridge, polynomial regression, lasso, elastic net); nb-lesson-3-1 linear part. The Iowa house-price case is removed; the worked example is to be defined. -->
+
+# Linear regression and regularisation
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- write the linear regression model and estimate it by ordinary least squares;
+- treat polynomial regression as a linear model in new features;
+- explain how ridge, lasso and elastic net penalties work;
+- see geometrically why the lasso sets some coefficients exactly to zero.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Linear models are the simplest baseline: in every lesson we compare more complex methods with something this simple.
+:::
+
+## Planned contents {.unnumbered}
+
+1. The linear model
+2. Estimation by ordinary least squares
+3. Polynomial regression is still linear
+4. Why regularise
+5. Ridge regression
+6. Lasso regression and its geometry
+7. Elastic net
+8. A worked example (to be defined)

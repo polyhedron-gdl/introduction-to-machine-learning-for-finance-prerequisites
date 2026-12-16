@@ -1,0 +1,38 @@
+<!-- Source (2026 edition): 3.2 Decision Trees, except section 'Towards Ensemble Methods' (taught in Lesson 3); nb-lesson-3-2. The Lending Club example is to be replaced where possible; the Iowa house-price example is removed. -->
+
+# Decision trees
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- explain what linear models miss: regimes, interactions, heterogeneous groups;
+- describe a tree as a partition of the feature space with a constant prediction in each region;
+- compute entropy, Gini impurity and information gain;
+- grow a regression tree on a small example by hand;
+- explain why trees overfit and how cost-complexity pruning controls it;
+- handle categorical variables and unbalanced classes.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Lesson 3 builds random forests out of many trees; Lesson 4 measures feature importance by how much each feature reduces impurity.
+:::
+
+## Planned contents {.unnumbered}
+
+1. What linear models miss
+2. From parametric to nonparametric estimation
+3. A tree as a partition of the feature space
+4. The prediction in a leaf
+5. Impurity: entropy and Gini
+6. Information gain
+7. A classification tree step by step (example to be defined)
+8. Regression trees: a small example by hand
+9. Why trees overfit
+10. Cost-complexity pruning
+11. Categorical variables
+12. Unbalanced classes and the threshold

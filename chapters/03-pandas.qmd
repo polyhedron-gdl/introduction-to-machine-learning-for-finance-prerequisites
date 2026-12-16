@@ -1,0 +1,35 @@
+<!-- Source (2026 edition): python-for-ml-tutorial, section 'Introduction to pandas'; 1.2 Introduction to Pandas (4 frames); nb-lesson-1-2 appendix (lambda functions, f-strings, diff). The part on shift and rolling windows is only partly covered by the 2026 material. -->
+
+# pandas
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- create Series and DataFrames and read data from files;
+- inspect a dataset, remove duplicates and clean column names;
+- take a first look at missing values;
+- select data by column, by row and by condition, and apply your own functions;
+- use dates as an index and compute differences, lags and rolling statistics.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Lesson 1 builds bars and returns and cleans data without using information from the future: all of it is written in pandas. The function `shift`, which moves a series forward or backward in time, is where most look-ahead errors start.
+:::
+
+## Planned contents {.unnumbered}
+
+1. Series and DataFrames
+2. Creating DataFrames
+3. Reading data from files
+4. Viewing and describing your data
+5. Duplicates and column clean-up
+6. Missing values: first steps
+7. Selecting and filtering data
+8. Applying functions: lambda functions and f-strings
+9. Dates as an index: differences, lags and rolling windows
+10. Plotting with pandas

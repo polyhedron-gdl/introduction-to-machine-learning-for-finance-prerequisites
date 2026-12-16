@@ -1,0 +1,35 @@
+<!-- Source (2026 edition): 1.1 sections 'What is Machine Learning?' and 'Types of Machine Learning Models'; spoken texts lesson-1-1-A, B, C; chapter1_clean.txt -->
+
+# What machine learning is
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- define machine learning and say how it differs from writing explicit rules;
+- distinguish features (the inputs) from labels (what we want to predict);
+- explain what a cost function measures and how gradient descent minimises it;
+- recognise supervised, unsupervised, semi-supervised and reinforcement learning;
+- give examples of applications in banking and finance.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Lesson 1 opens with a short recap, *Classical Machine Learning in a Nutshell*: this chapter is the full version of that recap.
+:::
+
+## Planned contents {.unnumbered}
+
+1. Defining machine learning
+2. Applications in banking and finance
+3. Features and labels
+4. Cost functions
+5. Optimisation and gradient descent
+6. What a zero gradient means
+7. Supervised learning
+8. Unsupervised learning
+9. Semi-supervised learning
+10. Reinforcement learning and its uses in finance

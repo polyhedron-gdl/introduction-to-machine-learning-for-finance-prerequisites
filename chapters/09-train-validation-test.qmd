@@ -1,0 +1,34 @@
+<!-- Source (2026 edition): 2.2 Training, Validation and Testing (sections 'Train, Validation and Test Sets', 'A Worked Example', 'Bias-Variance Decomposition', first part of 'Cross-Validation'); nb-lesson-2-2. Leakage, time ordering and pipelines are taught in Lessons 1 and 3. -->
+
+# Training, validation and testing
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- distinguish choosing a model (model selection) from measuring how good it is (model assessment);
+- explain the roles of the training, validation and test sets;
+- read training and validation errors as model complexity grows;
+- derive and interpret the bias–variance decomposition;
+- use k-fold cross-validation and choose the number of folds.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Lesson 1 recalls these results in a few slides; Lesson 3 shows why standard k-fold cross-validation fails when financial labels overlap in time; Lesson 4 uses cross-validation to tune models.
+:::
+
+## Planned contents {.unnumbered}
+
+1. Model selection and model assessment
+2. The three-way split
+3. Why we need a validation set
+4. The test set as a scientific control
+5. A worked example: predicting salary from age
+6. Error curves as complexity grows
+7. The bias–variance decomposition
+8. k-fold cross-validation
+9. How many folds?

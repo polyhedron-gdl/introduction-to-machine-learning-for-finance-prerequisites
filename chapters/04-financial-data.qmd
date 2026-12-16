@@ -1,0 +1,35 @@
+<!-- Source (2026 edition): 1.2 sections pandas-datareader, FRED Economic Data, Yahoo Finance Data (including options and cryptocurrencies); nb-lesson-1-2 (whole notebook and its two exercises) -->
+
+# Getting financial data
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- download macroeconomic series from FRED, the database of the Federal Reserve Bank of St. Louis, and from the World Bank;
+- download prices of stocks, indices, exchange rates, options and cryptocurrencies with the `yfinance` library;
+- read ticker symbols and choose the frequency of the data;
+- clean the data you download and save it, so that your analysis can be repeated.
+
+::: {.callout-note}
+## Where you will meet this in the course
+The demos of the course read data from saved files, prepared in the way this chapter describes. Lesson 1 discusses what can go wrong with public financial data.
+:::
+
+## Planned contents {.unnumbered}
+
+1. Where financial data come from
+2. The pandas-datareader library
+3. FRED: Treasury yields, yield spreads, the VIX index and consumer prices
+4. World Bank data
+5. Yahoo Finance: stocks and company financials
+6. Market indices and exchange rates
+7. Options data
+8. Cryptocurrencies and ticker symbols
+9. Time intervals and the Ticker object
+10. Cleaning and saving the data
+11. Exercises: two macroeconomic indicators; inversions of the yield curve

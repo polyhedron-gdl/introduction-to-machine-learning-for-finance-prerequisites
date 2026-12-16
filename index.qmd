@@ -1,0 +1,51 @@
+# Preface {.unnumbered}
+
+::: {.status-draft}
+**First version, December 2026.** The structure of the book is complete; chapter 2 is written in full and the other chapters are in preparation.
+:::
+
+## What this book is for
+
+*Introduction to Machine Learning for Finance* is a course of five three-hour lessons for the Master's degree in Quantitative Finance at the University of Bologna. The lessons concentrate on what makes machine learning *in finance* different: how financial data are built and cleaned, how labels are defined, how models are validated when observations overlap in time, how feature importance is read, and how clustering helps build portfolios.
+
+Classroom time is too short to also teach the tools and the general methods that all of this rests on. This book collects them. It covers three things:
+
+- **Python and financial data**: the working environment, NumPy, Matplotlib and pandas, and how to download and save market and macroeconomic data.
+- **Machine learning foundations**: what machine learning is, how a project is organised, data preprocessing, the split into training, validation and test sets, and the way scikit-learn is organised.
+- **The models the course builds on**: linear and logistic regression and decision trees.
+
+Statistics and finance are not taught here: the course assumes you already know them.
+
+## How to use this book
+
+You do not need to read the book from cover to cover. Each lesson relies on some chapters; the table tells you which ones to read *before* the lesson.
+
+| Before lesson | Read | Recommended |
+|---|---|---|
+| 1 — Financial Data for Machine Learning | Chapters 1, 2, 3, 4, 6, 7, 9 | Chapters 5, 8 |
+| 2 — Labels and Classification Metrics | Chapter 12 | Chapter 11 |
+| 3 — Random Forests and Validation in Finance | Chapters 10, 13 | Chapter 9 again (cross-validation) |
+| 4 — Model Tuning and Feature Importance | Chapter 10 again (pipelines) | — |
+| 5 — Clustering and Portfolio Construction | — | Appendix A |
+
+: Reading paths {.striped}
+
+Every chapter opens with what you will learn and with a box that says **where you will meet the topic in the course**. Two other kinds of boxes recur:
+
+::: {.callout-tip}
+## In finance
+Where a general method needs extra care with financial data, and in which lesson we deal with it.
+:::
+
+::: {.callout-note collapse="true"}
+## Self-check
+Short questions at the end of each chapter. Click to open the box and see the answers.
+:::
+
+## Running the code
+
+All the code in the book is Python. You can run it on your own computer or, with nothing to install, on Google Colab: chapter 1 explains both. The results printed in the book were produced when the book was built, so your numbers can differ slightly if you use different versions of the libraries.
+
+## Feedback
+
+If something is unclear or wrong, open an issue on the book's repository (the link is in the left sidebar).

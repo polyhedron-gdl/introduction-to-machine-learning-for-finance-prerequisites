@@ -1,0 +1,31 @@
+<!-- Source (2026 edition): 1.1 Working Environment (frames 'Getting Started with Python' to 'Summary'); 1.2 Library Management; nb-lesson-1-2 'Note on Library Conflicts and Versioning'; spoken text lesson-1-1-A -->
+
+# The working environment
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- install Python and keep each project in its own virtual environment;
+- work in a Jupyter notebook: code cells, Markdown cells and magic commands;
+- decide when to run code on your computer and when on Google Colab;
+- check the versions of the libraries you use and avoid conflicts between them.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Every live demo of the course runs in a Jupyter notebook, and the code of this book is meant to be run the same way.
+:::
+
+## Planned contents {.unnumbered}
+
+1. Getting started with Python
+2. Jupyter notebooks: code cells and Markdown cells
+3. Magic commands
+4. Running code locally or on Google Colab
+5. Virtual environments with conda
+6. Library versions and conflicts
+7. How to run the code of this book

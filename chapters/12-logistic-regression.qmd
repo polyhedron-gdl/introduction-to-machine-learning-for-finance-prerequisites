@@ -1,0 +1,31 @@
+<!-- Source (2026 edition): 3.1 section 'Logistic Regression'; nb-lesson-3-1 logistic part and appendix 'Newton-CG Method for Optimization'. Classification threshold and metrics are taught in Lesson 2. -->
+
+# Logistic regression
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- explain why linear regression is not suited to classification;
+- write the logistic model and interpret the log-odds;
+- derive the cross-entropy loss (log-loss) from the likelihood;
+- regularise a logistic regression;
+- understand how the coefficients are estimated numerically.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Lesson 2 uses logistic regression on financial labels and reads its output through classification metrics; Lesson 4 uses the log-loss to compare models.
+:::
+
+## Planned contents {.unnumbered}
+
+1. Why not linear regression for classification?
+2. The logistic model and the log-odds
+3. Probabilistic derivation
+4. The cross-entropy loss
+5. Regularisation
+6. How the coefficients are estimated

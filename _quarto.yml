@@ -1,0 +1,60 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Foundations for Machine Learning in Finance"
+  subtitle: "Companion book to *Introduction to Machine Learning for Finance*, 2027 edition"
+  author: "Giovanni Della Lunga"
+  date: today
+  date-format: "MMMM YYYY"
+  repo-url: https://github.com/polyhedron-gdl/introduction-to-machine-learning-for-finance-prerequisites
+  site-url: https://polyhedron-gdl.github.io/introduction-to-machine-learning-for-finance-prerequisites/
+  repo-actions: [issue]
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - part: "Python and financial data"
+      chapters:
+        - chapters/01-environment.qmd
+        - chapters/02-numpy-matplotlib.qmd
+        - chapters/03-pandas.qmd
+        - chapters/04-financial-data.qmd
+        - chapters/05-first-analyses.qmd
+    - part: "Machine learning foundations"
+      chapters:
+        - chapters/06-what-is-ml.qmd
+        - chapters/07-ml-process.qmd
+        - chapters/08-preprocessing.qmd
+        - chapters/09-train-validation-test.qmd
+        - chapters/10-scikit-learn.qmd
+    - part: "Models the course builds on"
+      chapters:
+        - chapters/11-linear-regression.qmd
+        - chapters/12-logistic-regression.qmd
+        - chapters/13-decision-trees.qmd
+  appendices:
+    - appendices/a-clustering.qmd
+    - appendices/b-svm.qmd
+    - appendices/c-notation.qmd
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-copy: true
+    code-overflow: wrap
+    fig-align: center
+    callout-appearance: simple
+    html-math-method: mathjax
+
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+
+lang: en

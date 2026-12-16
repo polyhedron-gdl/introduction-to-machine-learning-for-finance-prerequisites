@@ -1,0 +1,31 @@
+<!-- Source (2026 edition): 4.1 Clustering Methods, except the frames reused in Lesson 5 (unsupervised learning in finance, correlation and Mahalanobis distances, K-means, hierarchical clustering); nb-lesson-5-0 (DBSCAN, exercises) -->
+
+# More on clustering
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- use other distances: the Minkowski family and cosine distance;
+- recognise the four families of clustering methods;
+- apply DBSCAN, a method based on the density of points;
+- compare methods and avoid common pitfalls.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Optional. Lesson 5 teaches K-means and hierarchical clustering; this appendix goes beyond them.
+:::
+
+## Planned contents {.unnumbered}
+
+1. Other distances: Minkowski and cosine
+2. The shapes clusters can take
+3. Four families of clustering methods
+4. DBSCAN
+5. Comparing methods
+6. Evaluating clusters without labels
+7. Common pitfalls

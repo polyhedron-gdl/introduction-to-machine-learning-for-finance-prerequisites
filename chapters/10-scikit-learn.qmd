@@ -1,0 +1,31 @@
+<!-- Source (2026 edition): nb-lesson-2-2 'Understanding the scikit-learn estimator API'; nb-lesson-2-1 appendix 'Philosophy of Use of Scikit-Learn'; 2.1 frame 'Implementation: Sklearn Pipeline (Proper)'; case-study notebook (structure of pipeline and grid search only, without the credit data) -->
+
+# The scikit-learn way of working
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- recognise the three roles of a scikit-learn object: estimator, predictor and transformer;
+- use `fit`, `transform`, `predict` and `predict_proba` correctly;
+- split data into training and test sets;
+- chain preprocessing and model in a pipeline, so that preprocessing learns only from the training data;
+- run cross-validation and a grid search over hyperparameters.
+
+::: {.callout-note}
+## Where you will meet this in the course
+In Lessons 3 and 4 we replace the standard way of splitting data with one that respects time. It plugs into the same scikit-learn tools described here.
+:::
+
+## Planned contents {.unnumbered}
+
+1. The design of scikit-learn
+2. Estimators, predictors and transformers
+3. fit, transform, predict and predict_proba
+4. Splitting the data
+5. Pipelines
+6. Cross-validation and grid search

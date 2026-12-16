@@ -1,0 +1,32 @@
+<!-- Source (2026 edition): 4.2 Support Vector Machines (whole deck) -->
+
+# The perceptron and support vector machines
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- describe a linearly separable set and the perceptron;
+- derive the support vector machine from its primal and dual problems;
+- use support vector machines in scikit-learn;
+- explain the kernel trick and the polynomial and radial basis function kernels.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Optional. Support vector machines are not used in the lessons.
+:::
+
+## Planned contents {.unnumbered}
+
+1. Linear separation
+2. The perceptron
+3. Support vector machines: the primal problem
+4. The dual problem
+5. Support vector machines in scikit-learn
+6. The kernel trick
+7. Polynomial kernel
+8. Radial basis function kernel

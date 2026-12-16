@@ -1,0 +1,44 @@
+# Notation and glossary
+
+::: {.status-draft}
+**In preparation.** The glossary will grow with the chapters.
+:::
+
+## Notation
+
+| Symbol | Meaning |
+|---|---|
+| $P_t$ | Price at the close of period $t$ |
+| $R_t = P_t / P_{t-1} - 1$ | Simple return from $t-1$ to $t$ |
+| $r_t = \ln(P_t / P_{t-1})$ | Logarithmic return from $t-1$ to $t$ |
+| $x_i$ | Feature vector of observation $i$ |
+| $y_i$ | Label (target) of observation $i$ |
+| $\hat y_i$ | Prediction of the model for observation $i$ |
+| $\theta$ | Parameters of a model |
+| $J(\theta)$ | Cost function to be minimised |
+| $\nabla J(\theta)$ | Gradient of the cost function |
+| $n$, $p$ | Number of observations, number of features |
+| $K$ | Number of folds in cross-validation |
+
+## Glossary
+
+Array
+: A grid of values of the same type, the basic object of NumPy (chapter 2).
+
+Broadcasting
+: The rule by which NumPy combines arrays of different shapes by repeating the smaller one (chapter 2).
+
+Feature
+: An input variable of a model.
+
+Label
+: The variable a supervised model learns to predict.
+
+Look-ahead
+: Using, at time $t$, information that became available only after $t$. It makes results look better than they could be in practice (Lesson 1).
+
+Seed
+: The starting value of a random number generator; fixing it makes a simulation repeatable (chapter 2).
+
+View
+: A selection of an array that shares memory with the original, so that changing one changes the other (chapter 2).

@@ -1,0 +1,25 @@
+<!-- Source (2026 edition): 1.1 section 'The Machine Learning Process' (8 frames and 'Overfitting and Generalization'); 1.1 Conclusions 'Core ML Building Blocks'. The frames on data leakage, time-series splitting and walk-forward schemes are taught in Lessons 1 and 3. -->
+
+# The machine learning process
+
+::: {.status-draft}
+**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
+:::
+
+## What you will learn {.unnumbered}
+
+In this chapter you will learn to:
+
+- describe the steps of a machine learning project, from the question to the model in use;
+- explain what overfitting is and why the aim is to generalise to new data.
+
+::: {.callout-note}
+## Where you will meet this in the course
+Lessons 1 to 4 build one research pipeline step by step; this chapter gives the general shape that the pipeline follows.
+:::
+
+## Planned contents {.unnumbered}
+
+1. From a question to a model: the steps
+2. Overfitting and generalisation
+3. Why finance needs extra care
