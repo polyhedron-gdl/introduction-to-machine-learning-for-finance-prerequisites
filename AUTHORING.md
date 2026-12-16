@@ -2,15 +2,14 @@
 
 ## Chapter template
 
-Every chapter has, in this order:
+**Stay close to the 2026 material.** Each chapter is built from the 2026 slides, notebooks and spoken texts listed in the map below, keeping their text, examples and order. Only light editing: typos, outdated links, small factual corrections, Markdown formatting. Any new example or new text is proposed to Giovanni first and is marked in the chapter's source comment.
+
+Every chapter has:
 
 1. `## What you will learn {.unnumbered}`: 3 to 6 objectives, each a verb.
 2. A `callout-note` titled **Where you will meet this in the course**, naming the lesson.
-3. The text. Next to every formula, say in plain words what it means. Write every acronym out in full.
-4. `callout-tip` boxes titled **In finance** where a general method needs extra care with financial data, with the lesson where we deal with it.
-5. `## Summary {.unnumbered}`.
-6. A collapsed `callout-note` titled **Self-check**, with questions and answers in italics.
-7. `## Exercises {.unnumbered}` and `## References {.unnumbered}`.
+3. The 2026 text and code.
+4. `## References and credits {.unnumbered}`, including the sources the 2026 material was adapted from.
 
 Chapter 2 is the reference example.
 

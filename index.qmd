@@ -1,7 +1,7 @@
 # Preface {.unnumbered}
 
 ::: {.status-draft}
-**First version, December 2026.** The structure of the book is complete; chapter 2 is written in full and the other chapters are in preparation.
+**First version, December 2026.** The structure of the book is complete; chapter 2 is written in full, from the 2026 course material, and the other chapters are in preparation.
 :::
 
 ## What this book is for
@@ -30,17 +30,7 @@ You do not need to read the book from cover to cover. Each lesson relies on some
 
 : Reading paths {.striped}
 
-Every chapter opens with what you will learn and with a box that says **where you will meet the topic in the course**. Two other kinds of boxes recur:
-
-::: {.callout-tip}
-## In finance
-Where a general method needs extra care with financial data, and in which lesson we deal with it.
-:::
-
-::: {.callout-note collapse="true"}
-## Self-check
-Short questions at the end of each chapter. Click to open the box and see the answers.
-:::
+Every chapter opens with what you will learn and with a box that says **where you will meet the topic in the course**.
 
 ## Running the code
 
