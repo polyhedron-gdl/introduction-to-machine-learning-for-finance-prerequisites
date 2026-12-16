@@ -1,31 +1,240 @@
-<!-- Source (2026 edition): 1.1 Working Environment (frames 'Getting Started with Python' to 'Summary'); 1.2 Library Management; nb-lesson-1-2 'Note on Library Conflicts and Versioning'; spoken text lesson-1-1-A -->
+<!-- Source (2026 edition): spoken text lesson-1-1-A (working-environment part); 1.1 slides 'Working Environment' (frames 'Getting Started with Python' to 'Summary'); 1.2 slides 'Library Management' (3 frames); nb-lesson-1-2 'Note on Library Conflicts and Versioning in Python'.
+Editing: the three treatments of virtual environments merged into one section; the notebook's statement that environments are "outside the scope of this course" dropped, because the 1.1 slides make them a requirement.
+Corrections and updates (December 2026): Python 3.9 (end of life October 2025) replaced by 3.12 in the conda example; Colab limitation stated precisely (the notebook is saved in Drive; the virtual machine, with its files and installed libraries, is deleted); Shift+Enter added for running a cell; note that inline plots are now the default; note on Anaconda's terms of use and on Miniforge; venv commands added next to conda; "Restart and run all" check added. -->
 
 # The working environment
-
-::: {.status-draft}
-**In preparation.** This page shows what the chapter will cover; the text will be added in a later version.
-:::
 
 ## What you will learn {.unnumbered}
 
 In this chapter you will learn to:
 
-- install Python and keep each project in its own virtual environment;
-- work in a Jupyter notebook: code cells, Markdown cells and magic commands;
-- decide when to run code on your computer and when on Google Colab;
-- check the versions of the libraries you use and avoid conflicts between them.
+- explain why we work in Jupyter notebooks rather than only with Python scripts;
+- use the two kinds of cells of a notebook, Markdown for text and the most common magic commands;
+- set up Python on your computer, or work in the browser with Google Colab;
+- isolate each project in a virtual environment;
+- record the versions of the libraries you use, so that your code can be run again elsewhere.
 
 ::: {.callout-note}
 ## Where you will meet this in the course
-Every live demo of the course runs in a Jupyter notebook, and the code of this book is meant to be run the same way.
+Every live demo of the course runs in a Jupyter notebook, and so does the code of this book. Being comfortable with notebooks is a requirement for following the course effectively.
 :::
 
-## Planned contents {.unnumbered}
+## Python scripts and Jupyter notebooks
 
-1. Getting started with Python
-2. Jupyter notebooks: code cells and Markdown cells
-3. Magic commands
-4. Running code locally or on Google Colab
-5. Virtual environments with conda
-6. Library versions and conflicts
-7. How to run the code of this book
+Before we discuss machine learning, we need to define the working environment we will use throughout the course. It is a practical part, but an important one, and for this reason we take the time to be explicit about tools and setup.
+
+In this course we use Python mainly within a **Jupyter Notebook** environment. This is our default way of working.
+
+It is not the only way. You can also write Python code in a file with the extension `.py` and execute it from the command line:
+
+```bash
+python filename.py
+```
+
+This is a perfectly valid way of running Python code, and it is the right one for programs that must run from start to finish without anyone watching. For learning and experimenting, however, notebooks offer significant advantages.
+
+## What a Jupyter notebook is
+
+Jupyter Notebook is a powerful and flexible tool for Python programming that brings together, in a single interactive environment:
+
+- the execution of code;
+- notes and documentation;
+- interactive visualizations.
+
+This is not just a convenience: it changes how you interact with code and data. Instead of writing a script and running it from start to finish, you work incrementally, executing small blocks of code and immediately seeing the results.
+
+Notebooks are particularly appreciated in data science, data analysis and teaching, because they combine code, results, visualizations and explanations in a format that is easy to share and reproduce. This makes them suitable not only for analysis but also for communication. Throughout the course we use notebooks not just to compute things, but to explain the reasoning behind them.
+
+### Text cells and code cells
+
+A notebook is a sequence of **cells** of two types.
+
+**Text cells** contain formatted text written in Markdown (see the next section). In them you can write descriptions and include images, formulas written in LaTeX, tables and more. Text cells are where you document what you are doing and why you are doing it.
+
+**Code cells** contain Python code. You run a code cell with the "run" button next to it or with the keyboard shortcut **Shift + Enter**, and its output appears right below it. Different cells can contain different instructions, and the variables and functions defined in one cell can be used in the cells that follow.
+
+There is one rule you must always remember: **a function or variable defined in a cell exists only after that cell has been executed.** Execution order matters, and it is the order in which you *ran* the cells, not the order in which they appear on the page. A notebook whose cells were run out of order can show results that the code on the page would not reproduce. Before you share a notebook, or trust its results, restart the kernel and run all the cells from the top (menu *Kernel → Restart Kernel and Run All Cells*, or *Runtime → Restart session and run all* in Colab).
+
+### Writing text with Markdown
+
+Markdown is a lightweight markup language for formatting text with a few plain symbols:
+
+```markdown
+# Heading
+## Subheading
+
+- Bulleted item
+1. Numbered item
+
+[Link text](https://www.unibo.it)
+
+**bold** *italic*
+
+A formula: $r_t = \ln(P_t / P_{t-1})$
+```
+
+A hash sign `#` at the start of a line makes a level-1 heading and `##` a level-2 heading; a hyphen starts a bulleted item and `1.` a numbered one; `[text](URL)` creates a link; two asterisks make text bold and one makes it italic; formulas go between dollar signs, in LaTeX notation.
+
+With Markdown you build structured and readable documents directly inside the notebook. Over time you will find that good notebooks are not collections of code, but well-structured documents that tell a story.
+
+### Magic commands
+
+Notebooks also support **magic commands**: special commands, specific to the notebook environment, that start with
+
+- `%` for commands that apply to a single line;
+- `%%` for commands that apply to the whole cell.
+
+The most common ones are:
+
+| Command | What it does |
+|---|---|
+| `%run` | Executes an external Python file |
+| `%timeit` | Measures the execution time of a line of code |
+| `%matplotlib inline` | Shows Matplotlib plots directly in the notebook |
+| `%load` | Loads code from an external file into a cell |
+| `%reset` | Clears all the variables defined in the notebook |
+| `%pwd`, `%cd` | Show and change the working directory |
+
+In recent versions of Jupyter, plots are shown inside the notebook by default, so `%matplotlib inline` is no longer necessary; you will still find it in many notebooks, where it does no harm.
+
+To see the complete list of magic commands, type in a cell
+
+```python
+%lsmagic
+```
+
+Exploring this list is a good way to become comfortable with the environment and to discover useful features.
+
+## Working on your computer or in the cloud
+
+Notebooks can be executed in two ways:
+
+- **locally**, on your own computer: you have full control over the environment and you do not need an internet connection;
+- **on a remote server**, such as Google Colab: you can work from any device connected to the internet, and sharing your work is easier.
+
+Choose the one that fits your situation; you can also use both.
+
+### Setting up your computer
+
+To work with notebooks on your computer, two preliminary steps are needed.
+
+**1. Install Python through Anaconda.** Anaconda is a Python distribution that already includes Jupyter and many libraries useful for data science, which simplifies the setup considerably. Follow the installation instructions on the Anaconda website; plenty of guides are also available on the web, and an AI assistant can walk you through the steps for your operating system.
+
+::: {.callout-tip}
+## A note on Anaconda's terms of use
+Anaconda is free for students and for teaching and research at universities. If one day you use it inside a company with 200 or more employees, that company needs a licence. A completely free alternative is **Miniforge**, which installs the same `conda` tool but takes packages from the community channel *conda-forge*.
+:::
+
+**2. Choose an editor.** An integrated development environment (IDE) makes working with notebooks much more pleasant and productive. Visual Studio Code (VS Code) is an excellent choice: it is free and versatile, and it supports Python and notebooks through its Python and Jupyter extensions. Jupyter's own interface, which opens in the browser, works just as well.
+
+### Google Colab
+
+Google Colab is a platform that lets you write and run Python code directly in your browser, without installing anything on your computer. To start:
+
+- open Google Colab at <https://colab.research.google.com>;
+- select *New notebook* to create a new notebook;
+- the notebook is saved in your Google Drive, in the folder *Colab Notebooks*;
+- for a complete introduction to its features, see the guides on the Colab welcome page.
+
+There is one important limitation you must be aware of. Your code runs on a **virtual machine** that Colab assigns to you for the session. The virtual machine is deleted when it stays idle for a while, and in any case after a maximum lifetime. When that happens, the notebook itself is safe in your Drive, but everything that lived on the machine is lost: the variables in memory, the files you uploaded or created, and the libraries you installed.
+
+In practice:
+
+- put the installation of any library that Colab does not already have (`!pip install ...`) in a cell at the top of the notebook, so that a new session can rebuild everything by running all the cells;
+- save the data and results you want to keep in your Google Drive, not on the virtual machine.
+
+## Virtual environments
+
+An important requirement of this course is the use of **virtual environments**. The Python kernel that runs your code should be installed in a dedicated environment, isolated from the rest of your computer.
+
+The reason is a problem you will meet sooner or later. Different libraries depend on the same underlying packages, and different versions of those packages are not always compatible with each other. Without isolation, the consequences are unexpected errors, code that stops working after an update, and code that runs on one machine but not on another.
+
+A virtual environment solves this by giving each project its own separate set of libraries. In this way you:
+
+- avoid conflicts between projects that need different versions of the same library;
+- make sure that each project runs in the context it was written for;
+- can reproduce the environment more easily on another computer.
+
+This is particularly important in machine learning, where different projects often require different versions of the same library.
+
+There are several tools for creating virtual environments:
+
+- `venv`, built into Python;
+- `conda`, part of the Anaconda distribution (and of Miniforge);
+- `virtualenv`, a third-party tool.
+
+In this course we use **conda**, which lets you create separate environments, manage their configuration and switch between them. Each environment has its own libraries, which greatly simplifies moving from one project to another:
+
+```bash
+# create an environment called myenv with Python 3.12
+conda create -n myenv python=3.12
+
+# activate it: from now on, commands act inside myenv
+conda activate myenv
+
+# install the libraries you need
+conda install jupyter numpy pandas matplotlib scikit-learn
+```
+
+The equivalent with the built-in `venv` is:
+
+```bash
+python -m venv .venv               # create the environment in the folder .venv
+source .venv/bin/activate          # activate it on macOS and Linux
+.venv\Scripts\activate             # activate it on Windows
+pip install jupyter numpy pandas matplotlib scikit-learn
+```
+
+In VS Code and in Jupyter you then select the environment as the **kernel** of your notebook. Use a Python version that is still supported: version 3.9, found in many older tutorials, reached its end of life in October 2025.
+
+## Library versions and reproducibility
+
+Even inside an environment, your work is **portable and reproducible** only if you declare explicitly which versions of the libraries you used. This allows you, and anyone else, to recreate the environment in which the code was developed.
+
+The first step is to check the versions of the key libraries of your project:
+
+```{python}
+import numpy as np
+import pandas as pd
+import matplotlib
+
+print("numpy     ", np.__version__)
+print("pandas    ", pd.__version__)
+print("matplotlib", matplotlib.__version__)
+```
+
+The numbers printed above are the versions used to build this book. A useful habit, which we follow in the course notebooks, is to print next to each version the one the notebook was written with, so that a difference is visible at once:
+
+```python
+print("Actual pandas version:", pd.__version__, " - original notebook uses 2.2.3")
+```
+
+When you share or deploy your code, create a **requirements file** that lists all the libraries installed in the environment, with their versions:
+
+```bash
+pip freeze > requirements.txt
+```
+
+On another computer, inside a new environment, the same versions can then be installed with:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Summary {.unnumbered}
+
+- In this course we use Python within Jupyter notebooks; Python scripts run from the command line remain a valid alternative.
+- A notebook mixes text cells, written in Markdown, and code cells; a cell's definitions exist only after the cell has been run, so execution order matters.
+- Magic commands, starting with `%` or `%%`, add features specific to the notebook environment; `%lsmagic` lists them all.
+- Notebooks run locally, after installing Python through Anaconda and an editor such as VS Code, or in the cloud with Google Colab, whose virtual machine and files are deleted at the end of the session.
+- Virtual environments isolate the libraries of each project; in this course we manage them with conda.
+- Declaring library versions, for example with a `requirements.txt` file, keeps your code portable and reproducible.
+
+## References {.unnumbered}
+
+- Project Jupyter documentation: <https://docs.jupyter.org>
+- Google Colab, frequently asked questions: <https://research.google.com/colaboratory/faq.html>
+- Conda documentation, managing environments: <https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html>
+- Python documentation, `venv`: <https://docs.python.org/3/library/venv.html>
+- Anaconda terms of service, frequently asked questions: <https://www.anaconda.com/pricing/terms-of-service-faqs>
+- Status of Python versions: <https://devguide.python.org/versions/>
